@@ -41,6 +41,28 @@ body {
 overflow-x: hidden;
 }
 
+/* Splash: shown once per session, theme-aware logo */
+.no-splash .intro {
+    display: none;
+}
+
+.splash-header {
+    font-size: 2em;
+    font-weight: 700;
+}
+
+.splash-logo-light {
+    display: none;
+}
+
+body.light-mode .splash-logo-dark {
+    display: none;
+}
+
+body.light-mode .splash-logo-light {
+    display: block;
+}
+
 /* Splash Screen */
 .intro{
 position: fixed;
@@ -715,7 +737,6 @@ margin-bottom: 1rem;
 }
 
 
-
 /* Certifications Section*/
 .cert-h3,
 .category-title {
@@ -872,6 +893,7 @@ white-space: normal;
 word-break: break-word;
 }
 
+
 /* GitHub Dashboard */
 .github_dashboard {
 padding: 6rem 5%;
@@ -960,6 +982,7 @@ text-decoration: none;
 text-decoration: underline;
 }
 
+
 /* Footer */
 footer {
 background: var(--darker-bg);
@@ -986,12 +1009,6 @@ color: var(--accent);
 transform: translateY(-3px);
 }
 
-
-/* =====================================================================
-   ADDED: utilities, shared components and new sections
-   Everything below reuses the original design language: --card-bg cards with
-   1px borders and 15px radius, accent-green headings and pills, hover lifts.
-   ===================================================================== */
 
 section[id] {
     scroll-margin-top: 110px;
@@ -1024,33 +1041,13 @@ section[id] {
     top: 1rem;
 }
 
-/* Splash: shown once per session, theme-aware logo */
-.no-splash .intro {
-    display: none;
-}
-
-.splash-header {
-    font-size: 2em;
-    font-weight: 700;
-}
-
-.splash-logo-light {
-    display: none;
-}
-
-body.light-mode .splash-logo-dark {
-    display: none;
-}
-
-body.light-mode .splash-logo-light {
-    display: block;
-}
 
 /* Visually hidden but keyboard-focusable theme checkbox */
 #theme-switch:focus-visible + .toggle-slider {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
 }
+
 
 /* Scroll progress + back to top */
 .scroll-progress {
@@ -2389,8 +2386,8 @@ animation: reveal-theme 700ms
     position: fixed;
     top: 0;
     left: 0;
-    width: 180px;
-    height: 180px;
+    width: 150px;
+    height: 150px;
     border-radius: 50%;
     background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
     pointer-events: none;
